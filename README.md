@@ -42,7 +42,6 @@ Hands-on IT projects from my personal homelab. Each writeup documents what I bui
 - Secured the setup with **UFW firewall rules** on both ends — default-deny inbound, opening only the services needed on the LAN.
 - Managed **dual-boot configurations** (Windows on NTFS alongside Linux on a **LUKS-encrypted Btrfs** root), storage partitioning, and **Btrfs snapshots** with Snapper and Timeshift for rollback.
 - Set up shared keyboard and mouse control across machines (**input bridging**) so peripherals could be shared too.
-- Run a self-hosted **Jellyfin** media server in **Docker**, backed by the NFS storage.
 
 **Sanitized configuration excerpt** — the NFS export from `/etc/exports`:
 
@@ -50,7 +49,7 @@ Hands-on IT projects from my personal homelab. Each writeup documents what I bui
 /media/storage  *(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
 ```
 
-**Tools:** Linux (Arch/Omarchy, Ubuntu, Mint) · NFS (`nfs-utils`) · UFW · Btrfs · Snapper · Timeshift · LUKS · Docker · Jellyfin
+**Tools:** Linux (Arch/Omarchy, Ubuntu, Mint) · NFS (`nfs-utils`) · UFW · Btrfs · Snapper · Timeshift · LUKS · Tailscale
 
 **Timeline:** Ongoing homelab
 
