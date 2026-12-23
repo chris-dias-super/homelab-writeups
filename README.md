@@ -49,15 +49,39 @@ Hands-on IT projects from my personal homelab. Each writeup documents what I bui
 /media/storage  *(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
 ```
 
-**Tools:** Linux (Arch/Omarchy, Ubuntu, Mint) · NFS (`nfs-utils`) · UFW · Btrfs · Snapper · Timeshift · LUKS · Tailscale
+**Tools:** Linux (Arch/Omarchy, Ubuntu, Mint) · NFS (`nfs-utils`) · UFW · Btrfs · Snapper · Timeshift · LUKS
 
 **Timeline:** Ongoing homelab
 
 ---
 
+## 3. Self-Hosted Media, Photo Backup & Remote Access
+
+![Architecture diagram: Jellyfin, Immich, and Tailscale running on the Windows 11 side of a dual-boot PC, streaming from a living-room all-in-one and backing up two phones](project3-media-services.png)
+
+**Goal:** Run practical self-hosted services on the Windows 11 side of the dual-boot PC — stream a home media library, back up family phones, and reach everything securely from outside the house.
+
+**What I built**
+- Installed **Jellyfin Media Server** on Windows 11 with the official Windows installer and pointed it at a library of TV shows, movies, podcasts, and audiobooks.
+- The media lives on a **1 TB shared folder on a living-room all-in-one** connected by wired Ethernet. Windows maps that share as a regular drive letter with **`net use`**, and Jellyfin reads from the mapped drive.
+- Self-hosted **Immich** to automatically back up photos and videos from two phones (mine and my fiancée's) instead of relying on a third-party cloud.
+- Set up **Tailscale** (private mesh VPN) for encrypted remote access to the self-hosted services when away from home.
+
+**Sanitized command used to map the share on Windows:**
+
+```bat
+net use J: \\<all-in-one-host>\<share-name> /persistent:yes
+```
+
+**Tools:** Windows 11 · Jellyfin · Immich · Tailscale · SMB file sharing (`net use`) · wired Ethernet home LAN
+
+**Timeline:** December 2026
+
+---
+
 ## Skills demonstrated
 
-`Active Directory` · `Group Policy` · `Windows Server 2022` · `Windows 11` · `Virtualization` · `KVM/QEMU` · `Linux` · `NFS` · `TCP/IP & subnetting` · `DNS` · `DHCP` · `UFW firewall` · `Btrfs snapshots` · `LUKS encryption` · `Docker` · `Jellyfin` · `Hardware & PC assembly` · `Help desk troubleshooting`
+`Active Directory` · `Group Policy` · `Windows Server 2022` · `Windows 11` · `Virtualization` · `KVM/QEMU` · `Linux` · `NFS` · `SMB file sharing` · `TCP/IP & subnetting` · `DNS` · `DHCP` · `UFW firewall` · `Btrfs snapshots` · `LUKS encryption` · `Jellyfin` · `Immich` · `Tailscale VPN` · `Self-hosting` · `Hardware & PC assembly` · `Help desk troubleshooting`
 
 ---
 
